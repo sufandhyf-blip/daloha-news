@@ -10,8 +10,6 @@ export interface WilayahLiputan {
 
 export const ALAMAT_DALOHA = {
   nama: "DALOHA.com",
-  jalan: "Kompleks Kilo 2, Jl. Amerika, Desa Daruba Pantai",
-  rtRw: "RT 09 / RW 05",
   kabupaten: "Kabupaten Pulau Morotai, Maluku Utara",
   kodePos: "97772",
 };
