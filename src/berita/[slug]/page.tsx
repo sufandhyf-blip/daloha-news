@@ -1,3 +1,4 @@
+import Link from "next/link";
 "use client";
 
 import React from "react";
@@ -27,7 +28,7 @@ export default function HomePage() {
       {/* Brand Header */}
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5">
-          <a href="/" className="flex items-center gap-1.5">
+          <Link href="/" className="flex items-center gap-1.5">
             <svg className="h-9 w-9" viewBox="0 0 40 40" fill="none" aria-hidden="true">
               <path
                 d="M7 6H20C29.3888 6 36 12.268 36 20C36 27.732 29.3888 34 20 34H7V6Z"
@@ -38,7 +39,7 @@ export default function HomePage() {
             <span className="text-2xl font-extrabold tracking-tight text-[#0b3b4a]">
               aloha<span className="text-sm font-semibold text-[#0f8a78]">.com</span>
             </span>
-          </a>
+          </Link>
 
           <p className="hidden text-sm font-medium text-[#0c7b83] sm:block">
             Media Informasi dan Jurnalistik
@@ -55,7 +56,7 @@ export default function HomePage() {
                 className="shrink-0 transition hover:text-teal-200"
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
           </div>
         </nav>
