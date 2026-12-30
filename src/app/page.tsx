@@ -158,7 +158,10 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="mt-12 border-t border-slate-200 bg-[#f4f5f7] text-slate-700">
+            <div data-alamat-luar="true" className="border-t border-slate-200 bg-slate-50 px-4 py-2.5 text-center text-xs text-slate-600">
+        Alamat Redaksi: Kompleks Kilo 2, Jl. Amerika, Desa Daruba Pantai, RT 09 / RW 05, Kabupaten Pulau Morotai, Maluku Utara — Kode Pos 97772
+      </div>
+<footer className="mt-12 border-t border-slate-200 bg-[#f4f5f7] text-slate-700">
         <div className="mx-auto max-w-6xl px-4 py-10">
           <div className="grid gap-8 md:grid-cols-12">
             <div className="md:col-span-4 space-y-4">
@@ -186,7 +189,7 @@ export default function Home() {
               <div>
                 <h4 className="text-sm font-bold text-slate-900">Alamat</h4>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                  Darame, Kec. Morotai Selatan, Kab. Pulau Morotai, Maluku Utara
+                  Kompleks Kilo 2, Jl. Amerika, Desa Daruba Pantai, RT 09 / RW 05, Kabupaten Pulau Morotai, Maluku Utara — Kode Pos 97772
                 </p>
               </div>
               <div>

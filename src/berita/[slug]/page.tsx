@@ -109,7 +109,10 @@ export default function HomePage() {
       </main>
 
       {/* Footer */}
-      <footer className="mt-12 border-t border-slate-200 bg-white py-6">
+            <div data-alamat-luar="true" className="border-t border-slate-200 bg-slate-50 px-4 py-2.5 text-center text-xs text-slate-600">
+        Alamat Redaksi: Kompleks Kilo 2, Jl. Amerika, Desa Daruba Pantai, RT 09 / RW 05, Kabupaten Pulau Morotai, Maluku Utara — Kode Pos 97772
+      </div>
+<footer className="mt-12 border-t border-slate-200 bg-white py-6">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row">
           <p className="text-xs text-slate-500">
             © 2026 DALOHA.com — Media Informasi dan Jurnalistik
