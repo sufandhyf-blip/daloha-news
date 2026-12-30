@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     icon: "/logo-daloha.png",
     shortcut: "/logo-daloha.png",
     apple: "/logo-daloha.png",
-  },metadataBase: new URL("https://daloha.com"),
+  },metadataBase: new URL("https://dalohacom.vercel.app"),
   alternates: { canonical: "/" },
   openGraph: {
     title: "DALOHA.com | Pendidikan, Lingkungan, Wisata",
@@ -46,7 +46,7 @@ export default function RootLayout({
                 "@type": "NewsMediaOrganization",
                 name: "DALOHA",
                 legalName: "PT. DALOHA MEDIA DIGITAL",
-                url: "https://daloha.com",
+                url: "https://dalohacom.vercel.app",
                 logo: "https://daloha.com/logo-daloha.png",
               }),
             }}
