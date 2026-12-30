@@ -1,0 +1,59 @@
+warning: in the working copy of 'src/app/redaksi/page.tsx', LF will be replaced by CRLF the next time Git touches it
+[1mdiff --git a/src/app/redaksi/page.tsx b/src/app/redaksi/page.tsx[m
+[1mindex f4dcff4..4080a9d 100644[m
+[1m--- a/src/app/redaksi/page.tsx[m
+[1m+++ b/src/app/redaksi/page.tsx[m
+[36m@@ -1,51 +1,8 @@[m
+[31m-import { ALAMAT_DALOHA, SUSUNAN_REDAKSI, WARTAWAN_WILAYAH } from "@/data/redaksi";[m
+[32m+[m[32mimport { SUSUNAN_REDAKSI, WARTAWAN_WILAYAH } from "@/data/redaksi";[m
+ [m
+ export default function RedaksiPage() {[m
+   return ([m
+     <main className="mx-auto max-w-4xl px-4 py-10 space-y-10">[m
+[31m-      <section>[m
+[31m-        <h1 className="text-2xl font-bold mb-4">Susunan Redaksi DALOHA.com</h1>[m
+[31m-        <div className="overflow-x-auto border rounded-lg">[m
+[31m-          <table className="w-full text-sm text-left">[m
+[31m-            <thead className="bg-slate-100">[m
+[31m-              <tr><th className="p-3">No</th><th className="p-3">Nama</th><th className="p-3">Jabatan</th></tr>[m
+[31m-            </thead>[m
+[31m-            <tbody>[m
+[31m-              {SUSUNAN_REDAKSI.map((item, i) => ([m
+[31m-                <tr key={item.nama} className="border-t">[m
+[31m-                  <td className="p-3">{i + 1}</td>[m
+[31m-                  <td className="p-3 font-medium">{item.nama}</td>[m
+[31m-                  <td className="p-3">{item.jabatan}</td>[m
+[31m-                </tr>[m
+[31m-              ))}[m
+[31m-            </tbody>[m
+[31m-          </table>[m
+[31m-        </div>[m
+[31m-      </section>[m
+[31m-      <section>[m
+[31m-        <h2 className="text-xl font-bold mb-3">Wartawan Wilayah</h2>[m
+[31m-        <div className="overflow-x-auto border rounded-lg">[m
+[31m-          <table className="w-full text-sm text-left">[m
+[31m-            <thead className="bg-slate-100">[m
+[31m-              <tr><th className="p-3">No</th><th className="p-3">Wilayah</th><th className="p-3">Wartawan</th></tr>[m
+[31m-            </thead>[m
+[31m-            <tbody>[m
+[31m-              {WARTAWAN_WILAYAH.map((w, i) => ([m
+[31m-                <tr key={w.wilayah} className="border-t">[m
+[31m-                  <td className="p-3">{i + 1}</td>[m
+[31m-                  <td className="p-3">{w.wilayah}</td>[m
+[31m-                  <td className="p-3 text-slate-400">{w.wartawan || "-"}</td>[m
+[31m-                </tr>[m
+[31m-              ))}[m
+[31m-            </tbody>[m
+[31m-          </table>[m
+[31m-        </div>[m
+[31m-      </section>[m
+[31m-      <section className="rounded-lg border p-5">[m
+[31m-        <h2 className="text-lg font-bold mb-2">Alamat Redaksi</h2>[m
+[31m-        <p>{ALAMAT_DALOHA.jalan}, {ALAMAT_DALOHA.rtRw}</p>[m
+[31m-        <p>{ALAMAT_DALOHA.kabupaten} — Kode Pos {ALAMAT_DALOHA.kodePos}</p>[m
+[31m-      </section>[m
+[31m-    </main>[m
+[32m+[m[32m</main>[m
+   );[m
+ }[m
