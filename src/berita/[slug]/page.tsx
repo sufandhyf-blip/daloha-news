@@ -96,7 +96,7 @@ export default function HomePage() {
                 LINGKUNGAN
               </span>
               <h3 className="mt-2 text-lg font-bold text-slate-900">
-                DALOHA.COM: Pendidikan, Lingkungan, dan Wisata Maluku Utara
+                DALOHA.COM
               </h3>
               <p className="mt-2 text-sm text-slate-600">
                 Media informasi dan jurnalistik lokal yang mengangkat isu pendidikan,

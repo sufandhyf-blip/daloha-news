@@ -176,7 +176,7 @@ export default function Home() {
                   PT. DALOHA MEDIA DIGITAL
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                  Perusahaan media massa daring yang menaungi DALOHA.com dengan fokus pendidikan, lingkungan, dan wisata Maluku Utara.
+                  Perusahaan media massa daring yang menaungi DALOHA.com untuk masyarakat Maluku Utara.
                 </p>
               </div>
               <SocialLinks />
