@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const SITE_URL = "https://dalohacom.vercel.app;
+const SITE_URL = "https://dalohacom.vercel.app";
 
 const CATEGORIES = [
   "pendidikan",
