@@ -47,7 +47,7 @@ export default function RootLayout({
                 name: "DALOHA",
                 legalName: "PT. DALOHA MEDIA DIGITAL",
                 url: "https://dalohacom.vercel.app",
-                logo: "https://daloha.com/logo-daloha.png",
+                logo: "https://dalohacom.vercel.app/logo-daloha.png",
               }),
             }}
           />
