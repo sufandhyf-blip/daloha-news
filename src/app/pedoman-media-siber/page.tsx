@@ -1,19 +1,19 @@
-﻿import Link from "next/link";
+import { PEDOMAN_MEDIA_SIBER } from "@/data/redaksi";
 
-export default function Page() {
+export default function PedomanMediaSiberPage() {
   return (
-    <main className="mx-auto max-w-4xl px-4 py-12 text-slate-900 space-y-6">
-      <div className="border-b border-slate-200 pb-4">
-        <p className="text-xs font-bold uppercase tracking-widest text-[#0b7a6b]">DALOHA.com</p>
-        <h1 className="mt-2 text-3xl font-extrabold">Pedoman Pemberitaan Media Siber</h1>
-        <p className="mt-2 text-sm text-slate-600">Aturan verifikasi konten, ralat, dan UGC di portal DALOHA.com.</p>
+    <main className="mx-auto max-w-4xl px-4 py-10 space-y-6">
+      <h1 className="text-2xl font-bold">Pedoman Media Siber</h1>
+      <p className="leading-relaxed">{PEDOMAN_MEDIA_SIBER.pembuka}</p>
+      <div className="space-y-4">
+        {PEDOMAN_MEDIA_SIBER.pasal.map((item) => (
+          <section key={item.judul} className="rounded-lg border p-4">
+            <h2 className="font-semibold mb-1">{item.judul}</h2>
+            <p className="text-sm leading-relaxed">{item.isi}</p>
+          </section>
+        ))}
       </div>
-      <p className="text-base leading-relaxed text-slate-700">Berita yang dipublikasikan melalui verifikasi berlapis. Permintaan koreksi, hak jawab, atau pencabutan konten yang terbukti melanggar ketentuan dapat dikirimkan melalui kanal resmi redaksi dengan identitas yang jelas.</p>
-      <div className="pt-4">
-        <Link href="/" className="inline-block rounded-lg bg-[#0b7a6b] px-4 py-2 text-sm font-bold text-white hover:bg-[#096458]">
-          Kembali ke Beranda
-        </Link>
-      </div>
+      <p className="text-xs text-slate-500">{PEDOMAN_MEDIA_SIBER.sumber}</p>
     </main>
   );
 }

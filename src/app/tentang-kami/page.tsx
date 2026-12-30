@@ -1,18 +1,16 @@
-﻿import Link from "next/link";
+import { ALAMAT_DALOHA, TENTANG_KAMI_PARAGRAF } from "@/data/redaksi";
 
-export default function Page() {
+export default function TentangKamiPage() {
   return (
-    <main className="mx-auto max-w-4xl px-4 py-12 text-slate-900 space-y-6">
-      <div className="border-b border-slate-200 pb-4">
-        <p className="text-xs font-bold uppercase tracking-widest text-[#0b7a6b]">DALOHA.com</p>
-        <h1 className="mt-2 text-3xl font-extrabold">Tentang Kami</h1>
-        <p className="mt-2 text-sm text-slate-600">Profil singkat PT. DALOHA MEDIA DIGITAL dan portal DALOHA.com.</p>
+    <main className="mx-auto max-w-4xl px-4 py-10 space-y-6">
+      <h1 className="text-2xl font-bold">Tentang Kami — DALOHA.com</h1>
+      <div className="space-y-4 leading-relaxed">
+        {TENTANG_KAMI_PARAGRAF.map((p, i) => <p key={i}>{p}</p>)}
       </div>
-      <p className="text-base leading-relaxed text-slate-700">Berbasis di Darame, Kec. Morotai Selatan, Kabupaten Pulau Morotai, Maluku Utara, DALOHA.com menghadirkan informasi publik, liputan lapangan, dan penguatan isu daerah secara berkelanjutan.</p>
-      <div className="pt-4">
-        <Link href="/" className="inline-block rounded-lg bg-[#0b7a6b] px-4 py-2 text-sm font-bold text-white hover:bg-[#096458]">
-          Kembali ke Beranda
-        </Link>
+      <div className="rounded-lg border p-5">
+        <h2 className="font-bold mb-1">Alamat Kantor</h2>
+        <p>{ALAMAT_DALOHA.jalan}, {ALAMAT_DALOHA.rtRw}</p>
+        <p>{ALAMAT_DALOHA.kabupaten} — Kode Pos {ALAMAT_DALOHA.kodePos}</p>
       </div>
     </main>
   );
