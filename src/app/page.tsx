@@ -61,7 +61,7 @@ export default function Home() {
   return (
     <div className="min-h-screen flex flex-col bg-white text-slate-900">
       <div className="bg-slate-950 text-white text-[11px] tracking-widest uppercase py-1.5 text-center">
-        DALOHA | PORTAL BERITA DAN INFORMASI
+        DALOHA
       </div>
 
       <header className="bg-white border-b border-slate-200 sticky top-0 z-50">
@@ -105,7 +105,7 @@ export default function Home() {
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 space-y-8">
         <section className="rounded-2xl bg-gradient-to-br from-[#063b36] via-[#0a5c53] to-[#0e7a6d] p-8 sm:p-12 text-white shadow-sm">
           <span className="inline-block rounded-md bg-white/15 px-3 py-1 text-[11px] font-bold tracking-widest uppercase">
-            PORTAL BERITA
+            
           </span>
           <h1 className="mt-5 max-w-2xl text-3xl sm:text-5xl font-extrabold leading-tight">
             Menyajikan Fakta, Mengawal Suara Publik.

@@ -21,7 +21,7 @@ export default function HomePage() {
     <div className="min-h-screen bg-[#f4f6f6] text-slate-900">
       {/* Top Bar */}
       <div className="bg-[#0b1318] py-1.5 text-center text-[11px] font-medium tracking-[0.14em] text-white">
-        DALOHA | PORTAL BERITA DAN INFORMASI
+        DALOHA
       </div>
 
       {/* Brand Header */}
@@ -68,7 +68,7 @@ export default function HomePage() {
           className="rounded-2xl bg-gradient-to-r from-[#084c4b] via-[#0b6861] to-[#0e7a6d] px-7 py-12 text-white shadow-sm sm:px-12 sm:py-14"
         >
           <span className="inline-block rounded-full bg-white/15 px-3.5 py-1 text-[11px] font-bold tracking-[0.14em] uppercase">
-            PORTAL BERITA
+            
           </span>
 
           <h1 className="mt-5 max-w-2xl text-3xl leading-tight font-extrabold sm:text-5xl">
