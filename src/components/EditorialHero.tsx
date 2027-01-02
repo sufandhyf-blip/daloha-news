@@ -1,147 +1,67 @@
-﻿import Link from "next/link";
+import Link from "next/link";
+import type { ArtikelBerita } from "@/data/berita";
 
-export interface BeritaItem {
-  slug: string;
-  kategori: string;
-  judul: string;
-  ringkasan?: string;
-  penulis?: string;
-  tanggal?: string;
-  gambar?: string;
-}
+export function EditorialHero({ items }: { items: ArtikelBerita[] }) {
+  const list = Array.isArray(items) ? items : [];
+  const headline = list.find((b) => Boolean((b as { isHeadline?: boolean }).isHeadline)) ?? list[0];
+  const samping = list.filter((b) => b.slug !== headline?.slug).slice(0, 5);
 
-interface EditorialHeroProps {
-  headline: BeritaItem;
-  subHeadlines?: BeritaItem[];
-  terbaru: BeritaItem[];
-}
+  if (!headline) return null;
 
-function MediaBox({
-  src,
-  alt,
-  className = "",
-  badge,
-}: {
-  src?: string;
-  alt: string;
-  className?: string;
-  badge?: string;
-}) {
+  const getTanggal = (item: ArtikelBerita) => {
+    const raw = item as unknown as { tanggal?: string; tanggalPublikasi?: string; createdAt?: string };
+    return raw.tanggal ?? raw.tanggalPublikasi ?? raw.createdAt ?? "";
+  };
+
+  const headlineTanggal = getTanggal(headline);
+
   return (
-    <div
-      className={`relative overflow-hidden bg-gradient-to-br from-[#0f2933] via-[#0d4f4f] to-[#0b3a3a] ${className}`}
-    >
-      {src ? (
-        <img
-          src={src}
-          alt={alt}
-          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-        />
-      ) : (
-        <div className="flex h-full w-full items-center justify-center bg-[radial-gradient(circle_at_top_right,rgba(20,184,166,0.28),transparent_60%)]" />
-      )}
-      {badge && (
-        <span className="absolute bottom-3 left-3 bg-[#0a0a0a]/85 px-2.5 py-1 text-[10px] font-semibold tracking-widest text-[#14b8a6] uppercase backdrop-blur-sm">
-          {badge}
-        </span>
-      )}
-    </div>
-  );
-}
-
-export default function EditorialHero({
-  headline,
-  subHeadlines = [],
-  terbaru,
-}: EditorialHeroProps) {
-  return (
-    <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-        <div className="lg:col-span-8">
-          <Link href={`/berita/${headline.slug}`} className="group block">
-            <MediaBox
-              src={headline.gambar}
-              alt={headline.judul}
-              badge={`HEADLINE • ${headline.kategori}`}
-              className="aspect-[16/9] w-full rounded-sm border border-white/10"
-            />
-            <div className="mt-4">
-              <span className="text-[11px] font-bold tracking-widest text-[#14b8a6] uppercase">
-                {headline.kategori}
-              </span>
-              <h1 className="mt-1.5 font-serif text-3xl leading-tight font-bold text-[#ededed] transition-colors group-hover:text-[#14b8a6] sm:text-4xl">
-                {headline.judul}
-              </h1>
-              {headline.ringkasan && (
-                <p className="mt-2.5 text-sm leading-relaxed text-neutral-300 sm:text-base">
-                  {headline.ringkasan}
-                </p>
-              )}
-              <div className="mt-3 flex items-center gap-2 text-xs text-neutral-400">
-                <span>{headline.penulis ?? "Redaksi DALOHA"}</span>
-                {headline.tanggal && (
-                  <>
-                    <span>•</span>
-                    <span>{headline.tanggal}</span>
-                  </>
-                )}
-              </div>
-            </div>
-          </Link>
-
-          {subHeadlines.length > 0 && (
-            <div className="mt-6 grid grid-cols-1 gap-5 border-t border-white/10 pt-5 sm:grid-cols-3">
-              {subHeadlines.slice(0, 3).map((item) => (
-                <Link
-                  key={item.slug}
-                  href={`/berita/${item.slug}`}
-                  className="group block border-l border-white/10 pl-0 sm:pl-4 sm:first:border-l-0 sm:first:pl-0"
-                >
-                  <span className="text-[10px] font-bold tracking-widest text-[#14b8a6] uppercase">
-                    {item.kategori}
-                  </span>
-                  <h2 className="mt-1 font-serif text-base leading-snug font-semibold text-[#ededed] transition-colors group-hover:text-[#14b8a6]">
-                    {item.judul}
-                  </h2>
-                </Link>
-              ))}
-            </div>
-          )}
-        </div>
-
-        <aside className="lg:col-span-4 lg:border-l lg:border-white/10 lg:pl-7">
-          <div className="border-b-2 border-[#14b8a6] pb-2">
-            <h2 className="text-xs font-extrabold tracking-widest text-[#ededed] uppercase">
-              Berita Terbaru
-            </h2>
+    <section className="grid grid-cols-1 gap-8 border-b border-teal-500/30 pb-8 lg:grid-cols-12">
+      <article className="lg:col-span-8">
+        <Link href={`/berita/${headline.slug}`} className="group block">
+          <div className="flex aspect-video w-full flex-col justify-end border border-teal-500/30 bg-gradient-to-br from-[#0b3b5c] via-[#0f766e] to-[#14b8a6]/30 p-6">
+            <span className="w-fit rounded bg-black/40 px-2.5 py-1 text-[11px] font-bold uppercase tracking-widest text-teal-200">
+              Headline • {headline.kategori}
+            </span>
           </div>
+          <p className="mt-3 text-xs font-bold uppercase tracking-wider text-[#14b8a6]">
+            {headline.kategori}
+          </p>
+          <h1 className="mt-1 font-serif text-2xl font-bold leading-snug text-[#ededed] group-hover:underline md:text-4xl">
+            {headline.judul}
+          </h1>
+          <p className="mt-2 text-sm leading-relaxed text-[#ededed]/80 md:text-base">
+            {headline.ringkasan}
+          </p>
+          <p className="mt-2 text-xs text-[#ededed]/65">
+            {headline.penulis}{headlineTanggal ? ` • ${headlineTanggal}` : ""}
+          </p>
+        </Link>
+      </article>
 
-          <ul className="divide-y divide-white/10">
-            {terbaru.map((item) => (
-              <li key={item.slug} className="py-4 first:pt-4">
-                <Link
-                  href={`/berita/${item.slug}`}
-                  className="group flex items-start gap-3.5"
-                >
-                  <MediaBox
-                    src={item.gambar}
-                    alt={item.judul}
-                    className="h-16 w-20 shrink-0 rounded-sm border border-white/10"
-                  />
-                  <div className="min-w-0 flex-1">
-                    <span className="text-[10px] font-bold tracking-widest text-[#14b8a6] uppercase">
-                      {item.kategori}
-                    </span>
-                    <h3 className="mt-0.5 line-clamp-3 font-serif text-sm leading-snug font-semibold text-[#ededed] transition-colors group-hover:text-[#14b8a6]">
-                      {item.judul}
-                    </h3>
-                  </div>
+      <aside className="lg:col-span-4 lg:border-l lg:border-teal-500/30 lg:pl-6">
+        <h2 className="border-b-2 border-[#14b8a6] pb-2 text-sm font-bold uppercase tracking-wider text-[#ededed]">
+          Berita Terbaru
+        </h2>
+        <ul className="divide-y divide-teal-500/20">
+          {samping.map((item) => {
+            const tgl = getTanggal(item);
+            return (
+              <li key={item.slug} className="py-3">
+                <Link href={`/berita/${item.slug}`} className="group block">
+                  <p className="text-[11px] font-semibold uppercase tracking-wide text-[#14b8a6]">
+                    {item.kategori}
+                  </p>
+                  <h3 className="mt-0.5 font-serif text-base font-semibold leading-snug text-[#ededed] group-hover:underline">
+                    {item.judul}
+                  </h3>
+                  {tgl ? <p className="mt-1 text-xs text-[#ededed]/65">{tgl}</p> : null}
                 </Link>
               </li>
-            ))}
-          </ul>
-        </aside>
-      </div>
+            );
+          })}
+        </ul>
+      </aside>
     </section>
   );
 }
