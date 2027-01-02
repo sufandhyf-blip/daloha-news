@@ -13,56 +13,49 @@ export function EditorialHero({ items }: { items: ArtikelBerita[] }) {
     return raw.tanggal ?? raw.tanggalPublikasi ?? raw.createdAt ?? "";
   };
 
-  const getGambar = (item: ArtikelBerita) => {
-    const raw = item as unknown as { gambar?: string; image?: string; thumbnail?: string };
-    return raw.gambar ?? raw.image ?? raw.thumbnail ?? "/logo-daloha.png";
-  };
-
   const headlineTanggal = getTanggal(headline);
 
   return (
-    <section className="grid grid-cols-1 gap-8 border-b border-[var(--border,currentColor)]/20 pb-8 lg:grid-cols-12">
+    <section className="grid grid-cols-1 gap-8 border-b border-teal-500/30 pb-8 lg:grid-cols-12">
       <article className="lg:col-span-8">
         <Link href={`/berita/${headline.slug}`} className="group block">
-          <div className="aspect-video w-full overflow-hidden bg-black/5">
-            <img
-              src={getGambar(headline)}
-              alt={headline.judul}
-              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-            />
+          <div className="flex aspect-video w-full flex-col justify-end border border-teal-500/30 bg-gradient-to-br from-[#0b3b5c] via-[#0f766e] to-[#14b8a6]/30 p-6">
+            <span className="w-fit rounded bg-black/40 px-2.5 py-1 text-[11px] font-bold uppercase tracking-widest text-teal-200">
+              Headline • {headline.kategori}
+            </span>
           </div>
-          <p className="mt-3 text-xs font-bold uppercase tracking-wider text-[var(--accent,inherit)]">
+          <p className="mt-3 text-xs font-bold uppercase tracking-wider text-[#14b8a6]">
             {headline.kategori}
           </p>
-          <h1 className="mt-1 font-serif text-2xl font-bold leading-snug group-hover:underline md:text-4xl">
+          <h1 className="mt-1 font-serif text-2xl font-bold leading-snug text-[#ededed] group-hover:underline md:text-4xl">
             {headline.judul}
           </h1>
-          <p className="mt-2 text-sm leading-relaxed opacity-80 md:text-base">
+          <p className="mt-2 text-sm leading-relaxed text-[#ededed]/80 md:text-base">
             {headline.ringkasan}
           </p>
-          <p className="mt-2 text-xs opacity-65">
+          <p className="mt-2 text-xs text-[#ededed]/65">
             {headline.penulis}{headlineTanggal ? ` • ${headlineTanggal}` : ""}
           </p>
         </Link>
       </article>
 
-      <aside className="lg:col-span-4 lg:border-l lg:border-[var(--border,currentColor)]/20 lg:pl-6">
-        <h2 className="border-b-2 border-[var(--accent,inherit)] pb-2 text-sm font-bold uppercase tracking-wider">
+      <aside className="lg:col-span-4 lg:border-l lg:border-teal-500/30 lg:pl-6">
+        <h2 className="border-b-2 border-[#14b8a6] pb-2 text-sm font-bold uppercase tracking-wider text-[#ededed]">
           Berita Terbaru
         </h2>
-        <ul className="divide-y divide-[var(--border,currentColor)]/15">
+        <ul className="divide-y divide-teal-500/20">
           {samping.map((item) => {
             const tgl = getTanggal(item);
             return (
               <li key={item.slug} className="py-3">
                 <Link href={`/berita/${item.slug}`} className="group block">
-                  <p className="text-[11px] font-semibold uppercase tracking-wide text-[var(--accent,inherit)]">
+                  <p className="text-[11px] font-semibold uppercase tracking-wide text-[#14b8a6]">
                     {item.kategori}
                   </p>
-                  <h3 className="mt-0.5 font-serif text-base font-semibold leading-snug group-hover:underline">
+                  <h3 className="mt-0.5 font-serif text-base font-semibold leading-snug text-[#ededed] group-hover:underline">
                     {item.judul}
                   </h3>
-                  {tgl ? <p className="mt-1 text-xs opacity-65">{tgl}</p> : null}
+                  {tgl ? <p className="mt-1 text-xs text-[#ededed]/65">{tgl}</p> : null}
                 </Link>
               </li>
             );
